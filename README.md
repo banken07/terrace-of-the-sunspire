@@ -15,6 +15,21 @@ three maps: the Lower Terraces, the Floodgate bridge, and the roof of the
 Sunspire, where Vesskar the Sun-Eater telegraphs his eclipse slam in
 hatched red.
 
+## v2 — visual overhaul
+
+The board now owns the screen: 75px tiles put the 12x9 grid at 900px
+(70% of the 1280px frame) beside a slim 352px forecast panel. Every
+class was redrawn as a big, distinct silhouette — sun-disc spear,
+tower shield, oversized bow, storm hat, halo; horned axe, bone bow,
+mill hammer, smoking censer and Vesskar's eclipse corona — with thick
+outlines, faction rings and numbered HP bars that read at thumbnail
+size. Terrain is clean and high-contrast (big pines, chevron high
+terraces, battlement walls, saturated floodwater), range overlays
+carry icons (move dots, attack targets, ability stars, threat hatch),
+turn-order chips show real class portraits, and all four screenshots
+are packed battle boards, including an Arrow Volley squad strike on
+the boss inside his own slam telegraph. Rules and balance unchanged.
+
 ## How it plays
 
 - **Initiative turn order** — every unit activates once per round, fastest

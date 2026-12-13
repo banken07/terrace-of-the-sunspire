@@ -1,6 +1,8 @@
 // config.js — every class, terrain rule and campaign map in Sunspire, as data.
-export const TILE = 64, COLS = 12, ROWS = 9;
-export const BOARD_X = 24, BOARD_Y = 92;
+// v2 layout: 75px tiles put the 12x9 board at 900px wide — 70% of the
+// 1280px frame — with a slim 352px forecast panel beside it.
+export const TILE = 75, COLS = 12, ROWS = 9;
+export const BOARD_X = 8, BOARD_Y = 66;
 
 export const TERRAIN = {
   '.': { name: 'Terrace grass', move: 1, cover: 0,  desc: 'Open ground. No bonus.' },

@@ -34,7 +34,7 @@ function currentView() {
   }
   if (act.team !== 'hero' || G.busy) return view;
   if (!G.moved) view.moveTiles = moveRange(G, act);
-  if (G.mode === 'attack' || G.forecastTarget) view.attackTiles = attackTiles(G, act);
+  if (G.mode === 'attack') view.attackTiles = attackTiles(G, act);
   if (G.mode === 'ability') {
     view.abilityTiles = abilityTargets(G, act).map(u => ({ x: u.x, y: u.y }));
     if (act.cls === 'archer' && G.hover) {
