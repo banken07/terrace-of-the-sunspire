@@ -1,4 +1,4 @@
-// Terrace of the Sunspire v3 (dawn readability) — hand-in program
+// Terrace of the Sunspire v4 (dawn frame kept) — hand-in program
 // (Node 22, standard library only).
 // The game is this directory's game/ folder: plain static files a desktop
 // browser loads offline (game/index.html and its ES modules, no library, no

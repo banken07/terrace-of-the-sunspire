@@ -13,9 +13,9 @@ function rr(c, x, y, w, h, r) {
 }
 
 const TILE_FILL = {
-  '.': ['#7cc24e', '#6fb544'], 'R': ['#ecd29b', '#e3c487'], 'F': ['#57a047', '#4d9440'],
-  'H': ['#cde88b', '#bede74'], 'W': ['#35a8d8', '#2b9ccb'], 'B': ['#b98a52', '#a97c46'],
-  'S': ['#f7e3a1', '#f0d586'], '#': ['#8d99ae', '#7a8699'],
+  '.': ['#8fce62', '#84c55a'], 'R': ['#e8d29a', '#e2c98e'], 'F': ['#6db356', '#65a94f'],
+  'H': ['#c9e38a', '#bcd97c'], 'W': ['#4db6d9', '#43a9cf'], 'B': ['#b08954', '#a67f4c'],
+  'S': ['#f3e2a7', '#ecd894'], '#': ['#8d99ae', '#7f8ba0'],
 };
 
 function drawTerrain(c, G, x, y, time) {
@@ -162,9 +162,7 @@ export function drawBoard(c, G, view, time) {
 function drawUnit(c, G, u, time) {
   const { x: px, y: py } = tilePx(u.px, u.py);
   const cx = px + 32, cy = py + 36;
-  const scale = u.cls === 'boss' ? 1.5 : u.cls === 'brute' ? 1.3 : u.cls === 'knight' ? 1.18 : 1.12;
-  const wide = u.cls === 'knight' || u.cls === 'brute' || u.cls === 'boss' ? 1.35
-    : u.cls === 'archer' ? 0.82 : 1;
+  const scale = u.cls === 'boss' ? 1.42 : u.cls === 'brute' ? 1.22 : 1;
   const active = u.id === G.activeId && G.screen === 'battle';
   const acted = G.screen === 'battle' && !active && !G.queue.includes(u.id);
   const bob = active ? Math.sin(time / 240) * 2.5 : Math.sin(time / 600 + u.id) * 1;
@@ -178,67 +176,23 @@ function drawUnit(c, G, u, time) {
   c.beginPath(); c.ellipse(cx, cy + 20 * scale, 20 * scale, 7 * scale, 0, 0, 7); c.stroke();
   c.translate(cx, cy + bob); c.scale(scale, scale);
   const flash = u.flashUntil && time < u.flashUntil;
-  // boss eclipse disc behind the head — reads at thumbnail size
-  if (u.cls === 'boss') {
-    c.fillStyle = flash ? '#fff' : '#1d1030';
-    c.beginPath(); c.arc(0, -24, 17, 0, 7); c.fill();
-    c.strokeStyle = flash ? '#fff' : '#ff7043'; c.lineWidth = 3.5;
-    c.beginPath(); c.arc(0, -24, 17, 0, 7); c.stroke();
-  }
-  // cloak body — width itself is part of the class silhouette
+  // cloak body
   c.fillStyle = flash ? '#ffffff' : u.cloak;
   c.beginPath();
-  c.moveTo(-13 * wide, 20); c.quadraticCurveTo(-15 * wide, -4, -7 * wide, -14);
-  c.lineTo(7 * wide, -14); c.quadraticCurveTo(15 * wide, -4, 13 * wide, 20);
-  c.quadraticCurveTo(0, 25, -13 * wide, 20); c.closePath(); c.fill();
-  // shoulder pads on the heavy classes
-  if (wide > 1.2) {
-    c.fillStyle = flash ? '#fff' : u.color;
-    c.beginPath(); c.arc(-13 * wide, -9, 7, 0, 7); c.arc(13 * wide, -9, 7, 0, 7); c.fill();
-  }
+  c.moveTo(-13, 20); c.quadraticCurveTo(-15, -4, -7, -14);
+  c.lineTo(7, -14); c.quadraticCurveTo(15, -4, 13, 20);
+  c.quadraticCurveTo(0, 25, -13, 20); c.closePath(); c.fill();
   c.fillStyle = flash ? '#fff' : u.color;
   c.beginPath(); c.moveTo(-7, -14); c.lineTo(7, -14); c.lineTo(4, 6); c.lineTo(-4, 6); c.closePath(); c.fill();
-  // head with eyes
+  // head
   c.fillStyle = flash ? '#fff' : (u.team === 'hero' ? '#f2c99a' : '#b8a89a');
   c.beginPath(); c.arc(0, -20, 8.5, 0, 7); c.fill();
-  if (!flash) {
-    c.fillStyle = u.team === 'hero' ? '#263238' : '#ff5252';
-    c.beginPath(); c.arc(-3, -20, 1.6, 0, 7); c.arc(3, -20, 1.6, 0, 7); c.fill();
-  }
-  // headgear per class — big shapes, thumbnail-first
+  // headgear per class
   c.fillStyle = flash ? '#fff' : u.color;
-  if (u.cls === 'knight') { // horned helm + plume
-    c.fillRect(-9, -30, 18, 9);
-    c.beginPath(); c.moveTo(-9, -28); c.lineTo(-17, -36); c.lineTo(-8, -34); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(9, -28); c.lineTo(17, -36); c.lineTo(8, -34); c.closePath(); c.fill();
-    c.fillStyle = flash ? '#fff' : '#e53935'; c.fillRect(-2.5, -40, 5, 11);
-  }
-  else if (u.cls === 'brute') { c.fillRect(-10, -31, 20, 10); c.fillRect(-3, -38, 6, 8); }
-  else if (u.cls === 'archer') { // hood point + kite diamond floating above
-    c.beginPath(); c.moveTo(-10, -24); c.lineTo(10, -24); c.lineTo(0, -38); c.closePath(); c.fill();
-    if (u.team === 'hero') {
-      c.save(); c.translate(-14, -44 + Math.sin(time / 500) * 2); c.rotate(0.6);
-      c.fillStyle = flash ? '#fff' : '#ffd54f';
-      c.beginPath(); c.moveTo(0, -8); c.lineTo(6, 0); c.lineTo(0, 8); c.lineTo(-6, 0); c.closePath(); c.fill();
-      c.restore();
-    }
-  }
-  else if (u.cls === 'mage' || u.cls === 'acolyte') { // tall bent wizard hat / cowl
-    c.fillRect(-11, -27, 22, 4);
-    c.beginPath(); c.moveTo(-8, -27); c.lineTo(8, -27); c.lineTo(10, -46); c.lineTo(2, -40); c.closePath(); c.fill();
-  }
-  else if (u.cls === 'cleric') { // golden halo ring
-    c.strokeStyle = flash ? '#fff' : '#ffd54f'; c.lineWidth = 3.5;
-    c.beginPath(); c.ellipse(0, -33, 9, 3.5, 0, 0, 7); c.stroke();
-  }
-  else if (u.cls === 'lancer') { // sun crest helm
-    c.beginPath(); c.arc(0, -25, 9, Math.PI, 0); c.fill();
-    c.fillStyle = flash ? '#fff' : '#ffd54f';
-    for (let i = -2; i <= 2; i++) { c.save(); c.translate(0, -27); c.rotate(i * 0.45); c.fillRect(-1.5, -13, 3, 9); c.restore(); }
-  }
-  else if (u.cls === 'raider') { // mohawk
-    c.beginPath(); c.moveTo(-3, -27); c.lineTo(0, -40); c.lineTo(4, -27); c.closePath(); c.fill();
-  }
+  if (u.cls === 'knight' || u.cls === 'brute') { c.fillRect(-9, -30, 18, 9); c.fillRect(-2, -36, 4, 7); }
+  else if (u.cls === 'archer') { c.beginPath(); c.moveTo(-10, -24); c.lineTo(10, -24); c.lineTo(0, -36); c.closePath(); c.fill(); }
+  else if (u.cls === 'mage' || u.cls === 'acolyte') { c.beginPath(); c.moveTo(-9, -25); c.lineTo(9, -25); c.lineTo(3, -40); c.closePath(); c.fill(); }
+  else if (u.cls === 'cleric') { c.beginPath(); c.arc(0, -31, 6, 0, 7); c.fill(); }
   else if (u.cls === 'boss') {
     c.strokeStyle = flash ? '#fff' : '#311b4d'; c.lineWidth = 5; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-7, -26); c.quadraticCurveTo(-20, -34, -22, -18); c.stroke();
@@ -249,50 +203,34 @@ function drawUnit(c, G, u, time) {
   c.strokeStyle = flash ? '#fff' : '#3a2e22'; c.lineCap = 'round';
   const wcol = flash ? '#fff' : u.color;
   if (u.cls === 'lancer') {
-    c.lineWidth = 4.5; c.beginPath(); c.moveTo(10, 18); c.lineTo(25, -34); c.stroke();
-    c.fillStyle = wcol; c.beginPath(); c.moveTo(25, -48); c.lineTo(31, -30); c.lineTo(19, -31); c.closePath(); c.fill();
-    // dawn banner streaming from the spear
-    c.fillStyle = flash ? '#fff' : '#e53935';
-    c.beginPath(); c.moveTo(23, -30); c.quadraticCurveTo(6, -34, -2, -26);
-    c.quadraticCurveTo(8, -22, 21, -20); c.closePath(); c.fill();
+    c.lineWidth = 4; c.beginPath(); c.moveTo(10, 16); c.lineTo(24, -30); c.stroke();
+    c.fillStyle = wcol; c.beginPath(); c.moveTo(24, -42); c.lineTo(29, -26); c.lineTo(19, -27); c.closePath(); c.fill();
   } else if (u.cls === 'knight') {
-    c.fillStyle = flash ? '#fff' : u.cloak; rr(c, -27, -13, 18, 32, 6); c.fill();
-    c.strokeStyle = flash ? '#fff' : '#ffd54f'; c.lineWidth = 3; rr(c, -27, -13, 18, 32, 6); c.stroke();
+    c.fillStyle = flash ? '#fff' : u.cloak; rr(c, -24, -10, 15, 26, 5); c.fill();
+    c.strokeStyle = flash ? '#fff' : '#ffd54f'; c.lineWidth = 2.5; rr(c, -24, -10, 15, 26, 5); c.stroke();
     c.fillStyle = flash ? '#fff' : '#ffd54f';
-    c.fillRect(-20, -8, 4.5, 22); c.fillRect(-24.5, 0, 13, 4.5);
+    c.fillRect(-18.5, -6, 4, 18); c.fillRect(-22, 1, 11, 4);
     c.lineWidth = 4; c.strokeStyle = flash ? '#fff' : '#dfe7ee';
     c.beginPath(); c.moveTo(12, 8); c.lineTo(24, -18); c.stroke();
   } else if (u.cls === 'archer') {
-    c.lineWidth = 5; c.strokeStyle = flash ? '#fff' : '#6d4c2f';
-    c.beginPath(); c.arc(13, -6, 21, -1.25, 1.25); c.stroke();
-    c.lineWidth = 1.8; c.strokeStyle = '#f5f5f5';
-    const ex = 13 + Math.cos(1.25) * 21, ey = Math.sin(1.25) * 21;
+    c.lineWidth = 4; c.strokeStyle = flash ? '#fff' : '#6d4c2f';
+    c.beginPath(); c.arc(14, -6, 17, -1.25, 1.25); c.stroke();
+    c.lineWidth = 1.6; c.strokeStyle = '#f5f5f5';
+    const ex = 14 + Math.cos(1.25) * 17, ey = Math.sin(1.25) * 17;
     c.beginPath(); c.moveTo(ex, -6 - ey); c.lineTo(ex, -6 + ey); c.stroke();
-    c.lineWidth = 3; c.strokeStyle = wcol;
-    c.beginPath(); c.moveTo(2, -6); c.lineTo(34, -6); c.stroke();
-    c.fillStyle = wcol; c.beginPath(); c.moveTo(38, -6); c.lineTo(31, -10); c.lineTo(31, -2); c.closePath(); c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = wcol;
+    c.beginPath(); c.moveTo(6, -6); c.lineTo(30, -6); c.stroke();
   } else if (u.cls === 'mage' || u.cls === 'cleric' || u.cls === 'acolyte') {
-    c.lineWidth = 4.5; c.beginPath(); c.moveTo(12, 18); c.lineTo(19, -28); c.stroke();
-    if (!flash) { c.fillStyle = wcol + '55'; c.beginPath(); c.arc(20, -34, 12, 0, 7); c.fill(); }
-    c.fillStyle = wcol; c.beginPath(); c.arc(20, -34, 7.5, 0, 7); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.9)'; c.beginPath(); c.arc(17.5, -36.5, 2.4, 0, 7); c.fill();
-    if (u.cls === 'cleric') { // sun rays around the orb
-      c.strokeStyle = flash ? '#fff' : '#ffd54f'; c.lineWidth = 2.5;
-      for (let i = 0; i < 8; i++) {
-        const a = i * Math.PI / 4;
-        c.beginPath();
-        c.moveTo(20 + Math.cos(a) * 10, -34 + Math.sin(a) * 10);
-        c.lineTo(20 + Math.cos(a) * 14, -34 + Math.sin(a) * 14); c.stroke();
-      }
-    }
+    c.lineWidth = 4; c.beginPath(); c.moveTo(12, 18); c.lineTo(18, -26); c.stroke();
+    c.fillStyle = wcol; c.beginPath(); c.arc(19, -31, 6.5, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.85)'; c.beginPath(); c.arc(17, -33, 2.2, 0, 7); c.fill();
   } else if (u.cls === 'brute' || u.cls === 'boss') {
-    c.lineWidth = 6; c.beginPath(); c.moveTo(11, 16); c.lineTo(25, -18); c.stroke();
-    c.fillStyle = flash ? '#fff' : '#4e342e'; rr(c, 13, -32, 24, 16, 4); c.fill();
-    c.fillStyle = wcol; c.fillRect(13, -25, 24, 4);
-  } else { // raider axe, oversized
-    c.lineWidth = 4.5; c.beginPath(); c.moveTo(11, 16); c.lineTo(23, -16); c.stroke();
+    c.lineWidth = 5; c.beginPath(); c.moveTo(11, 14); c.lineTo(24, -16); c.stroke();
+    c.fillStyle = wcol; rr(c, 13, -30, 22, 15, 3); c.fill();
+  } else { // raider axe
+    c.lineWidth = 4; c.beginPath(); c.moveTo(11, 14); c.lineTo(22, -14); c.stroke();
     c.fillStyle = wcol;
-    c.beginPath(); c.moveTo(23, -28); c.quadraticCurveTo(40, -18, 33, 0); c.quadraticCurveTo(25, -8, 20, -9); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(22, -24); c.quadraticCurveTo(36, -16, 30, -2); c.quadraticCurveTo(24, -8, 20, -8); c.closePath(); c.fill();
   }
   c.restore();
   // HP bar with ward segment
@@ -316,7 +254,7 @@ function drawUnit(c, G, u, time) {
 
 function drawFx(c, G, time) {
   for (const f of G.fx) {
-    const age = time - f.born;
+    const age = Math.max(0, time - f.born); // staged fx (born ahead) freeze at frame one
     if (f.kind === 'text') {
       const { x: px, y: py } = tilePx(f.x, f.y);
       c.globalAlpha = Math.max(0, 1 - age / 1500);

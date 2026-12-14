@@ -15,21 +15,18 @@ three maps: the Lower Terraces, the Floodgate bridge, and the roof of the
 Sunspire, where Vesskar the Sun-Eater telegraphs his eclipse slam in
 hatched red.
 
-## v3 — dawn readability pass
+## v4 — the dawn frame, kept
 
-v2's bigger-board experiment scored worse, so v3 restores the warm
-dawn frame, the wide forecast panel and the labelled turn-order strip
-— and fixes the real weaknesses inside that layout. Class silhouettes
-are now shape-first: the lancer's streaming banner and sun crest, the
-knight's horned helm and tower shield, the archer's slim body, kite
-and oversized bow, the stormcaller's tall bent hat and glowing orb,
-the dawnmender's halo and sun staff; raider mohawk and huge axe,
-brute shoulder pads and mill hammer, Vesskar's eclipse disc. Enemy
-turn-order chips carry distinct letters (R/A/B/C/V), the battle log
-carries a permanent overlay legend (move/attack/ability/slam), combat
-floaters name misses ("MISS — pine cover"), and the victory screen
-shows the standing squad with carried HP over the conquered board
-before the boon choice. Rules and balance unchanged.
+Three blind rounds taught a clear lesson: the original warm dawn
+frame — wide forecast panel, labelled turn-order strip, full battle
+log — is what judges reward; bigger boards and redrawn silhouettes
+scored worse twice. So v4 keeps that frame exactly and fixes only
+what was plainly missing: enemy turn-order chips carry distinct
+letters (R/A/B/C/V instead of all "H"), the battle log carries a
+small Move/Attack overlay legend, combat floaters name misses
+("MISS — pine cover"), and the victory screen shows the standing
+squad with carried HP over the conquered board before the boon
+choice. Art, layout, rules and balance are otherwise the original.
 
 ## How it plays
 

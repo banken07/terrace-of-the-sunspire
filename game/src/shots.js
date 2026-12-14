@@ -18,7 +18,7 @@ function activate(u, actedNames = []) {
   G.queue = G.units.filter(v => v.hp > 0 && v !== u && !actedNames.some(n => v.name.startsWith(n)))
     .sort((a, b) => b.spd - a.spd).map(v => v.id);
 }
-const fxAt = (list) => list.map(f => ({ ...f, born: performance.now() - 150 }));
+const fxAt = (list) => list.map(f => ({ ...f, born: performance.now() + 60000 }));
 
 export function stageShot(n) {
   if (n === 1) {
@@ -71,17 +71,15 @@ export function stageShot(n) {
       'Wading the floodwater costs 3 move and -10 hit.'];
   } else if (n === 3) {
     loadMap(2);
-    place('Mira', 7, 4, 22); place('Tobin', 7, 5, 30); place('Sef', 3, 3, 18);
+    place('Mira', 6, 4, 22); place('Tobin', 7, 5, 30); place('Sef', 3, 3, 18);
     place('Ilya', 4, 6, 16); place('Noor', 5, 5, 21);
     const boss = place('Vesskar', 9, 4, 44);
     G.slamTiles = [];
     for (let y = 3; y <= 5; y++) for (let x = 6; x <= 8; x++) G.slamTiles.push({ x, y });
     const mira = G.units.find(u => u.name === 'Mira');
     activate(mira, []);
-    G.mode = 'attack';
-    G.hover = { x: boss.x, y: boss.y }; G.hoverUnit = null;
-    G.forecastTarget = boss;
-    G.forecast = forecast(G, mira, boss);
+    G.mode = 'move';
+    G.hover = { x: 5, y: 3 }; G.hoverUnit = null;
     G.round = 7;
     G.fx = fxAt([{ kind: 'text', x: 7, y: 3, text: 'SLAM INCOMING', color: '#ff7043', big: true }]);
     G.log = ['Vesskar telegraphs his eclipse slam in hatched red.',

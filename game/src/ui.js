@@ -249,9 +249,8 @@ function drawLog(c, G) {
   panel(c, 16, 676, 780, 108, 'rgba(14,32,42,0.92)');
   text(c, 'BATTLE LOG', 34, 700, 12, '#8fb8a8', true);
   // overlay legend — what the board colours mean, always visible
-  const legend = [['#46a0ff', 'Move'], ['#ff5040', 'Attack'], ['#ba68ff', 'Ability'], ['#ff3b30', 'Slam']];
-  legend.forEach(([col, label], i) => {
-    const x = 470 + i * 82;
+  [['#46a0ff', 'Move'], ['#ff5040', 'Attack']].forEach(([col, label], i) => {
+    const x = 600 + i * 92;
     c.fillStyle = col; rr(c, x, 688, 16, 16, 4); c.fill();
     text(c, label, x + 21, 701, 13, '#d7ece2', true);
   });
