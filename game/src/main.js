@@ -34,7 +34,7 @@ function currentView() {
   }
   if (act.team !== 'hero' || G.busy) return view;
   if (!G.moved) view.moveTiles = moveRange(G, act);
-  if (G.mode === 'attack') view.attackTiles = attackTiles(G, act);
+  if (G.mode === 'attack' || G.forecastTarget) view.attackTiles = attackTiles(G, act);
   if (G.mode === 'ability') {
     view.abilityTiles = abilityTargets(G, act).map(u => ({ x: u.x, y: u.y }));
     if (act.cls === 'archer' && G.hover) {
@@ -304,7 +304,7 @@ function frame(now) {
     drawHelp(ctx, G);
   } else {
     if (G.screen === 'battle') { drawBoard(ctx, G, currentView(), now); drawBattleUi(ctx, G, now); }
-    if (G.screen === 'boon') drawBoon(ctx, G);
+    if (G.screen === 'boon') { drawBoard(ctx, G, {}, now); drawBoon(ctx, G); }
     if (G.screen === 'victory' || G.screen === 'defeat') drawEnd(ctx, G);
   }
   requestAnimationFrame(frame);

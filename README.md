@@ -15,20 +15,21 @@ three maps: the Lower Terraces, the Floodgate bridge, and the roof of the
 Sunspire, where Vesskar the Sun-Eater telegraphs his eclipse slam in
 hatched red.
 
-## v2 — visual overhaul
+## v3 — dawn readability pass
 
-The board now owns the screen: 75px tiles put the 12x9 grid at 900px
-(70% of the 1280px frame) beside a slim 352px forecast panel. Every
-class was redrawn as a big, distinct silhouette — sun-disc spear,
-tower shield, oversized bow, storm hat, halo; horned axe, bone bow,
-mill hammer, smoking censer and Vesskar's eclipse corona — with thick
-outlines, faction rings and numbered HP bars that read at thumbnail
-size. Terrain is clean and high-contrast (big pines, chevron high
-terraces, battlement walls, saturated floodwater), range overlays
-carry icons (move dots, attack targets, ability stars, threat hatch),
-turn-order chips show real class portraits, and all four screenshots
-are packed battle boards, including an Arrow Volley squad strike on
-the boss inside his own slam telegraph. Rules and balance unchanged.
+v2's bigger-board experiment scored worse, so v3 restores the warm
+dawn frame, the wide forecast panel and the labelled turn-order strip
+— and fixes the real weaknesses inside that layout. Class silhouettes
+are now shape-first: the lancer's streaming banner and sun crest, the
+knight's horned helm and tower shield, the archer's slim body, kite
+and oversized bow, the stormcaller's tall bent hat and glowing orb,
+the dawnmender's halo and sun staff; raider mohawk and huge axe,
+brute shoulder pads and mill hammer, Vesskar's eclipse disc. Enemy
+turn-order chips carry distinct letters (R/A/B/C/V), the battle log
+carries a permanent overlay legend (move/attack/ability/slam), combat
+floaters name misses ("MISS — pine cover"), and the victory screen
+shows the standing squad with carried HP over the conquered board
+before the boon choice. Rules and balance unchanged.
 
 ## How it plays
 
